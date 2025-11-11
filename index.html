@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية - وليد أحمد قايد صالح العبادي</title>
+    <meta name="description" content="السيرة الذاتية لوليد أحمد - طالب تقنية معلومات">
+    <meta name="keywords" content="سيرة ذاتية, تقنية معلومات, برمجة, Yemen, وليد أحمد">
+    <meta name="author" content="وليد أحمد قايد صالح العبادي">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #34495e;
+            --background: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .cv-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            min-height: 100vh;
+        }
+
+        /* الجانب الأيسر */
+        .sidebar {
+            background: linear-gradient(160deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .photo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .photo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: var(--light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #3498db, #2c3e50);
+            color: white;
+            font-size: 14px;
+            text-align: center;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .photo-placeholder i {
+            font-size: 40px;
+            opacity: 0.8;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .title {
+            color: var(--light);
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-5px);
+        }
+
+        .contact-item i {
+            width: 30px;
+            font-size: 18px;
+            margin-left: 10px;
+            color: var(--accent);
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        .sidebar-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: width 1s ease-in-out;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .language-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-3px);
+        }
+
+        /* الجانب الأيمن */
+        .main-content {
+            padding: 40px;
+            background: var(--background);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-right: 4px solid var(--secondary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .section:hover::before {
+            transform: scaleX(1);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-left: 10px;
+            color: var(--secondary);
+        }
+
+        .objective-text {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .education-item {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .education-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .education-details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--secondary);
+            font-size: 14px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .certificate-item {
+            background: var(--light);
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .certificate-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            background: linear-gradient(135deg, var(--light), #ffffff);
+        }
+
+        .certificate-item::before {
+            content: '📄';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+            position: relative;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .experience-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .experience-title::before {
+            content: '💼';
+            margin-left: 8px;
+            font-size: 16px;
+        }
+
+        .personal-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 12px 16px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .skill-tag:hover::before {
+            transform: translateX(0);
+        }
+
+        /* تحسينات للطباعة */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .section {
+                break-inside: avoid;
+            }
+        }
+
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+                border-radius: 15px;
+            }
+            
+            .sidebar {
+                text-align: center;
+                padding: 30px 20px;
+            }
+            
+            .contact-item {
+                justify-content: center;
+            }
+            
+            .main-content {
+                padding: 25px;
+            }
+            
+            .education-details {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .personal-skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-container {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .section {
+                padding: 20px 15px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .name {
+                font-size: 20px;
+            }
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-family: inherit;
+        }
+
+        .print-btn:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* تحميل سلس للعناصر */
+        .cv-container {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* تأثيرات للشريط التقدمي */
+        .skill-level {
+            animation: slideIn 1.5s ease-out forwards;
+            transform-origin: right;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* تحسين إمكانية الوصول */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- زر الطباعة -->
+    <button class="print-btn" onclick="window.print()" aria-label="طباعة السيرة الذاتية">
+        <i class="fas fa-print"></i> طباعة السيرة الذاتية
+    </button>
+
+    <div class="cv-container">
+        <!-- الجانب الأيسر -->
+        <div class="sidebar">
+            <!-- الصورة الشخصية -->
+            <div class="photo-section">
+                <div class="photo-container">
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                        <i class="fas fa-user-circle"></i>
+                        <div>الصورة الشخصية</div>
+                    </div>
+                    <img class="photo" id="personalPhoto" src="" style="display: none;" alt="الصورة الشخصية لوليد أحمد" loading="lazy">
+                </div>
+                <h1 class="name">وليد أحمد قايد صالح العبادي</h1>
+                <div class="title">طالب تقنية المعلومات - المستوى الثالث</div>
+            </div>
+
+            <!-- معلومات الاتصال -->
+            <div class="contact-info">
+                <div class="contact-item" onclick="copyToClipboard('771322839')">
+                    <i class="fas fa-phone"></i>
+                    <span>771322839</span>
+                </div>
+                <div class="contact-item" onclick="copyToClipboard('waleed771322@gmail.com')">
+                    <i class="fas fa-envelope"></i>
+                    <span>waleed771322@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>جبلة - المحافظة - اليمن</span>
+                </div>
+            </div>
+
+            <!-- المهارات التقنية -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">المهارات التقنية</h3>
+                <ul class="skills-list">
+                    <li class="skill-item">
+                        <div class="skill-name">C++</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">Python</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 75%"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">HTML/CSS</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">MySQL</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 70%"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">أنظمة التشغيل</div>
+                        <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- اللغات -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">اللغات</h3>
+                <div class="language-item">
+                    <span>العربية</span>
+                    <span>إتقان تام</span>
+                </div>
+                <div class="language-item">
+                    <span>الإنجليزية</span>
+                    <span>جيد</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- الجانب الأيمن -->
+        <div class="main-content">
+            <!-- الهدف الوظيفي -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-bullseye"></i> الهدف الوظيفي</h2>
+                <p class="objective-text">طالب في المستوى الثالث بتخصص تقنية المعلومات، أسعى للحصول على فرصة تدريبية لأطور مهاراتي العلمية والعملية. أمتلك خلفية قوية في البرمجة بلغة ++C، وحل المشكلات، وإدارة المشاريع. كما أرغب في المساهمة الفعالة في إثراء المحتوى التعليمي وتحسين جودة العملية التعليمية من خلال مهاراتي القيادية والتواصلية المتميزة.</p>
+            </div>
+
+            <!-- التعليم -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> التعليم</h2>
+                <div class="education-item">
+                    <div class="education-title">الكلية الهندسة الجامعة الماليزية</div>
+                    <div>تخصص تقنية المعلومات - المستوى الثالث</div>
+                    <div class="education-details">
+                        <span>تاريخ الالتحاق: 2023م</span>
+                        <span>التخرج المتوقع: 2027م</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الدورات والشهادات -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-certificate"></i> الدورات والشهادات</h2>
+                <div class="certificates-grid">
+                    <div class="certificate-item">شهادة في أساسيات الأمن السيبراني والشبكات - سيسكو العالمية</div>
+                    <div class="certificate-item">شهادة في البرمجة وصيانة الهواتف (93%) - مركز 24 للتدريب</div>
+                    <div class="certificate-item">شهادة في اللغة الإنجليزية - دبلوم مبتدي من المستوى الاول الى السادس بمعدل (84%) - منصة إكسفورد</div>
+                    <div class="certificate-item">شهادة في أساسيات الإسعافات الأولية بتقدير ممتاز- الأكاديمية إكسفورد</div>
+                    <div class="certificate-item">شهادة أسس التمريض من أكاديمية ويلز</div>
+                    <div class="certificate-item">شهادة التأهيل لفريق مثقفي النظراء حول المهارات الحياتية من منظمة المساعدة الإسلامية – بريطانيا (بتمويل من اليونيسف)</div>
+                </div>
+            </div>
+
+            <!-- الخبرات والأنشطة -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> الخبرات والأنشطة</h2>
+                <div class="experience-item">
+                    <div class="experience-title">درست حاسوب –في معهد أكسفورد – فرع جبلة</div>
+                    <div>• قمت على تدريب ثلاث دفعات من الطلاب تحت إشراف مدير الفرع الأستاذ رشاد فراجي في مدرسة الفلاح</div>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-title">قدرة التعامل مع الطلاب بكل مراحل الدراسة</div>
+                    <div>لدي مهارات على مهارات حل المشكلات والبرمجة بلغة ++C</div>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-title">مطور ومنسق خطط احتفالات تخرج وحاصل على شهادة منسق احتفالات تخرج من أكاديمية ويلز وشهادة منسق احتفالات تخرج من الأكاديمية الأوروبية لدفعتين الثانية والثالثة</div>
+                </div>
+            </div>
+
+            <!-- المهارات الشخصية -->
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-users"></i> المهارات الشخصية</h2>
+                <div class="personal-skills-grid">
+                    <div class="skill-tag">القدرة على تقديم المعلومات</div>
+                    <div class="skill-tag">مهارات التواصل الفعال</div>
+                    <div class="skill-tag">الالتزام والدقة في العمل</div>
+                    <div class="skill-tag">روح الفريق والتعاون</div>
+                    <div class="skill-tag">إدارة المهام تحت الضغط</div>
+                    <div class="skill-tag">القيادة والتوجيه</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة محسنة لتحميل الصورة
+        function loadPhoto() {
+            const img = document.getElementById('personalPhoto');
+            const placeholder = document.getElementById('photoPlaceholder');
+            
+            // مسارات محتملة للصورة
+            const photoPaths = [
+                '1762621964095.jpg',
+                'photo.jpg',
+                'images/photo.jpg',
+                'assets/photo.jpg',
+                'img/photo.jpg',
+                'W:/وليد/1762621964095.jpg'
+            ];
+            
+            let imagesLoaded = 0;
+            let foundImage = false;
+            
+            photoPaths.forEach(path => {
+                if (!foundImage) {
+                    const testImg = new Image();
+                    testImg.onload = function() {
+                        if (!foundImage) {
+                            img.src = path;
+                            img.style.display = 'block';
+                            placeholder.style.display = 'none';
+                            foundImage = true;
+                            
+                            // إضافة تأثير ظهور سلس
+                            img.style.opacity = '0';
+                            setTimeout(() => {
+                                img.style.transition = 'opacity 0.5s ease';
+                                img.style.opacity = '1';
+                            }, 100);
+                        }
+                    };
+                    testImg.onerror = function() {
+                        imagesLoaded++;
+                        if (imagesLoaded === photoPaths.length && !foundImage) {
+                            console.log('لم يتم العثور على الصورة. سيتم استخدام العنصر النائب.');
+                        }
+                    };
+                    testImg.src = path;
+                }
+            });
+            
+            // إذا لم توجد أي صورة، نبقى على العنصر النائب
+            setTimeout(() => {
+                if (!foundImage) {
+                    console.log('استخدم العنصر النائب للصورة');
+                }
+            }, 2000);
+        }
+
+        // دالة نسخ النص إلى الحافظة
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // تأثير بسيط للإشارة إلى النسخ
+                const event = new CustomEvent('showNotification', {
+                    detail: { message: 'تم نسخ النص: ' + text }
+                });
+                window.dispatchEvent(event);
+            }).catch(err => {
+                console.error('فشل في نسخ النص: ', err);
+            });
+        }
+
+        // إشعار عند النسخ
+        window.addEventListener('showNotification', (e) => {
+            const notification = document.createElement('div');
+            notification.textContent = e.detail.message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--accent);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 2000);
+        });
+
+        // تحميل الصورة عند فتح الصفحة
+        window.addEventListener('DOMContentLoaded', loadPhoto);
+
+        // تحسينات للأداء
+        window.addEventListener('load', () => {
+            // تحميل متأخر للخطوط إذا لزم الأمر
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // تحسين إمكانية الوصول
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const notifications = document.querySelectorAll('[style*="position: fixed"]');
+                notifications.forEach(notification => {
+                    if (notification.textContent.includes('تم نسخ النص')) {
+                        document.body.removeChild(notification);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
